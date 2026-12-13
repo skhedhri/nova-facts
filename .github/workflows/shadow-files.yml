@@ -1,0 +1,51 @@
+name: SHADOW FILES — Generate mystery episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode_title:
+        description: "Mystery episode title"
+        required: true
+        default: "The Room That Wasn't There"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: shadow-files-video
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install edge-tts google-api-python-client google-auth pillow
+      - name: Generate SHADOW FILES episode
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          POLLINATIONS_API_KEY: \${{ secrets.POLLINATIONS_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          EPISODE_TITLE: \${{ inputs.episode_title }}
+          VIDEO_FORMAT: landscape
+          VOICE: en-US-AndrewNeural
+          VOICE_RATE: "+0%"
+          MUSIC_DIR: music
+          AMBIENT_MUSIC: "on"
+        run: python shadow_files/generate_episode.py
+      - name: Upload finished episode and assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-files-episode-001
+          path: output/shadow-files/
+          if-no-files-found: error
+          retention-days: 7

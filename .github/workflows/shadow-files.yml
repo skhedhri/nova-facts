@@ -31,14 +31,15 @@ jobs:
           pip install edge-tts google-api-python-client google-auth pillow
       - name: Generate SHADOW FILES episode
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          POLLINATIONS_API_KEY: \${{ secrets.POLLINATIONS_API_KEY }}
-          CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          EPISODE_TITLE: \${{ inputs.episode_title }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          EPISODE_TITLE: ${{ inputs.episode_title }}
           VIDEO_FORMAT: landscape
           VOICE: en-US-AndrewNeural
           VOICE_RATE: "+0%"
+          CAPTIONS: "on"
           MUSIC_DIR: music
           AMBIENT_MUSIC: "on"
         run: python shadow_files/generate_episode.py

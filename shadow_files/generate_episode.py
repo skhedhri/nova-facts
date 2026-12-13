@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "shadow-files"
 OUT.mkdir(parents=True, exist_ok=True)
 DEFAULT_TITLE = "The Room That Wasn't There"
-SCENE_COUNT, CHUNK_SIZE = 36, 18
+SCENE_COUNT, CHUNK_SIZE = 36, 6
 NOX_STYLE = (
     "NOX must look consistent: minimalist black stickman body, perfectly round "
     "white head, two tiny cyan glowing eyes, dark navy detective coat, small glowing "

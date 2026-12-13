@@ -1,6 +1,11 @@
 """Generate a 5–10 minute SHADOW FILES stickman mystery motion-comic."""
-import json, os, re, subprocess
+import json, os, re, subprocess, sys
 from pathlib import Path
+
+# The workflow launches this file from shadow_files/, so expose the repository root
+# to Python before importing the existing root-level pipeline modules.
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 os.environ["VIDEO_FORMAT"] = "landscape"
 os.environ["CONTENT_MODE"] = "facts"
